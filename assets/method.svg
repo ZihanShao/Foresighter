@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="266" viewBox="0 0 1060 266" role="img" aria-labelledby="title desc">
+  <title id="title">One autoregressive step in Foresighter</title>
+  <desc id="desc">A soft draft gates a second pass over shared weights. It reuses the prefix memory. Refinement reads the draft state and the forecast. Qwen and MoE add the previous forecast after refinement.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#495a73"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#1d2d46} .label{font-size:15px} .head{font-size:22px;font-weight:700} .step{font-size:13px;font-weight:700;letter-spacing:1.5px} .path{fill:none;stroke:#495a73;stroke-width:1.9;stroke-linejoin:round;marker-end:url(#tip)}</style>
+  </defs>
+  <rect width="1060" height="266" rx="15" fill="#f8fafc"/>
+  <g text-anchor="middle">
+    <path class="path" d="M165 77V35H735V77"/>
+    <rect x="366" y="18" width="168" height="30" fill="#f8fafc"/>
+    <text x="450" y="40" class="label">Draft state h(t)</text>
+    <rect x="48" y="78" width="234" height="110" rx="11" fill="#e1eeff" stroke="#81aee4"/>
+    <text x="165" y="105" class="step" style="fill:#245c9d">01 · OBSERVED PREFIX</text>
+    <text x="165" y="139" class="head">Draft pass</text>
+    <text x="165" y="166" class="label">Write prefix memory</text>
+    <path class="path" d="M282 133H382"/>
+    <text x="332" y="119" class="label">Soft draft</text>
+    <rect x="383" y="78" width="234" height="110" rx="11" fill="#fff0dc" stroke="#e4ad6d"/>
+    <text x="500" y="105" class="step" style="fill:#96500d">02 · SHARED WEIGHTS</text>
+    <text x="500" y="139" class="head">Foresight pass</text>
+    <text x="500" y="166" class="label">Read prefix memory</text>
+    <path class="path" d="M617 133H699"/>
+    <text x="658" y="119" class="label">u(t)</text>
+    <rect x="700" y="78" width="157" height="110" rx="11" fill="#efe9ff" stroke="#ae9ada"/>
+    <text x="778" y="105" class="step" style="fill:#62449c">03 · FUSION</text>
+    <text x="778" y="139" class="head">Refiner</text>
+    <text x="778" y="166" class="label">Fuse h(t) and u(t)</text>
+    <path class="path" d="M857 133H945"/>
+    <circle cx="899" cy="133" r="4" fill="#495a73"/>
+    <text x="992" y="127" class="head">x(t+1)</text>
+    <text x="992" y="151" class="label">Next token</text>
+    <path class="path" stroke-dasharray="5 4" d="M500 188V216"/>
+    <text x="500" y="240" class="label">Training target x(t+2)</text>
+    <path class="path" stroke-dasharray="5 4" d="M899 216V140"/>
+    <text x="874" y="240" class="label">u(t−1) residual · Qwen and MoE</text>
+  </g>
+</svg>

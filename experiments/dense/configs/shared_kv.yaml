@@ -1,0 +1,28 @@
+defaults:
+- cfg_pretrain
+- _self_
+arch:
+  half_layers: false
+  n_layers: 15
+  H_override:
+    n_layers: 18
+  attn_type: causal
+  bp_min_steps: 16
+  bp_max_steps: 16
+  bp_warmup_ratio: 0.0
+  H_cycles: 4
+  kv_reuse_cycle_sources:
+  - 1
+  - 2
+  - 1
+  - 2
+data:
+  path: inputs/local
+project_name: Foresighter
+run_name: dense-shared_kv
+checkpoint_path: runs/dense/shared_kv
+hydra:
+  run:
+    dir: runs/dense/shared_kv
+experiment:
+  arm: hrm

@@ -1,0 +1,59 @@
+{
+  "marin_commit": "8577d258214dd0dcb992c04458ee4eb10496d4e5",
+  "shape": "d768",
+  "seed": 0,
+  "global_batch_sequences": 1024,
+  "sequence_length": 4096,
+  "schedule_steps": 11420,
+  "stop_step": 11420,
+  "z_loss": 0.0001,
+  "parameters": "FP32",
+  "computation": "BF16_native_policy",
+  "arm": "f-p",
+  "fp_layout": "C",
+  "candidates": 1,
+  "previous_fusion": true,
+  "fusion_position": "post_refiner",
+  "future_lambda": 0.2,
+  "draft_topk": 128,
+  "refiner_reuse": [
+    1,
+    5,
+    3
+  ],
+  "bottleneck": 192,
+  "flavor": "fsdp",
+  "evaluation_every_updates": 500,
+  "save_every_updates": 2000,
+  "rolling_save_minutes": 30,
+  "training_phases": [
+    {
+      "stop_step": 156,
+      "logical_microbatches": 2,
+      "gradient_capacity_units": null,
+      "gc_interval": 100
+    },
+    {
+      "stop_step": 1500,
+      "logical_microbatches": 2,
+      "gradient_capacity_units": 5,
+      "gc_interval": 25
+    },
+    {
+      "stop_step": 11420,
+      "logical_microbatches": 1,
+      "gradient_capacity_units": 5,
+      "gc_interval": 25
+    }
+  ],
+  "physical_gradient_microbatches": 4,
+  "gradient_capacity_denominator": 16,
+  "optimizer": "native_MoeHeuristic_MuonH_and_Adam",
+  "Muon_peak_LR": 0.01581899827720595,
+  "Adam_peak_LR": 0.0036505380639706045,
+  "warmup_fraction": 0.01,
+  "LR_decay": "linear_to_5_percent_at_11420",
+  "weight_decay": 0.1,
+  "gate_router_weight_decay": 0.02,
+  "gradient_clipping": null
+}

@@ -1,0 +1,27 @@
+{
+  "marin_commit": "8577d258214dd0dcb992c04458ee4eb10496d4e5",
+  "shape": "d768",
+  "seed": 0,
+  "global_batch_sequences": 1024,
+  "sequence_length": 4096,
+  "schedule_steps": 11420,
+  "stop_step": 11420,
+  "z_loss": 0.0001,
+  "parameters": "FP32",
+  "computation": "BF16_native_policy",
+  "arm": "v",
+  "flavor": "fsdp",
+  "evaluation_every_updates": 500,
+  "save_every_updates": 2000,
+  "rolling_save_minutes": 30,
+  "training_phases": [
+    {
+      "stop_step": 1500,
+      "logical_microbatches": 1
+    },
+    {
+      "stop_step": 11420,
+      "logical_microbatches": 1
+    }
+  ]
+}

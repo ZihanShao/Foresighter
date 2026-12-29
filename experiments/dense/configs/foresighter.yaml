@@ -1,0 +1,37 @@
+defaults:
+- cfg_pretrain
+- _self_
+arch:
+  half_layers: false
+  n_layers: 15
+  H_override:
+    n_layers: 18
+  attn_type: causal
+data:
+  path: inputs/local
+project_name: Foresighter
+run_name: dense-foresighter
+checkpoint_path: runs/dense/foresighter
+hydra:
+  run:
+    dir: runs/dense/foresighter
+experiment:
+  arm: lookahead
+  lookahead:
+    hidden_size: 1440
+    intermediate_size: 4096
+    num_attention_heads: 12
+    num_hidden_layers: 33
+    num_passes: 1
+    num_refiner_layers: 3
+    refiner_gate_bias: -1.0
+    backbone_layout: hrm_cycle
+    pseudo_low_source: real_final
+    l_layers: 15
+    l_cycles: 3
+    h_layers: 18
+    h_cycles: 2
+    refiner_repeats: 2
+  losses:
+    draft_loss_weight: 0.0
+    future_loss_weight: 0.2

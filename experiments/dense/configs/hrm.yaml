@@ -1,0 +1,17 @@
+defaults:
+- cfg_pretrain
+- _self_
+arch:
+  half_layers: false
+  n_layers: 15
+  H_override:
+    n_layers: 18
+  attn_type: causal
+data:
+  path: inputs/local
+project_name: Foresighter
+run_name: dense-hrm
+checkpoint_path: runs/dense/hrm
+hydra:
+  run:
+    dir: runs/dense/hrm

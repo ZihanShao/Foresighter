@@ -1,0 +1,5 @@
+# Model checks only. The table script uses the Python standard library.
+torch==2.13.0
+transformers==5.14.1
+numpy
+PyYAML
